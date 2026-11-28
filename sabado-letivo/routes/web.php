@@ -44,3 +44,7 @@ Route::post('/servicos', [ServicoController::class, 'store'])->name('servicos.st
 Route::get('/servicos/{indice}', [ServicoController::class, 'show'])
     ->whereNumber('indice')
     ->name('servicos.show');
+
+Route::fallback(function () {
+    return response()->view('nao-encontrada', [], 404);
+});
