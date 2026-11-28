@@ -7,7 +7,13 @@ Route::get('/', function () {
 });
 
 Route::get('/sobre', function () {
-    return 'Sistema da Oficina Mecânica - Controle de serviços e ordens';
+    return 'Sistema da Oficina Mecânica';
+})->name('sobre');
+
+Route::redirect('/inicio', '/');
+
+Route::fallback(function () {
+    return response('Essa página não existe no sistema da Oficina Mecânica.', 404);
 });
 
 Route::get('/contato', function () {

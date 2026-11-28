@@ -56,3 +56,22 @@ Atividade 02 -
 
     O ? torna o segmento da URL opcional. Se você remover = 'visitante' da assinatura da função e acessar /saudacao, o PHP lança um erro ArgumentCountError (HTTP 500), pois a função exige um argumento que não foi fornecido pela rota.
 
+Atividade 03 - 
+
+1. Na saída de /inicio , qual é o status e qual cabeçalho diz para onde ir? Onde vimos isso na Aula 01?
+
+    ❯ curl -i http://127.0.0.1:8000/inicio
+        HTTP/1.1 302 Found
+        Host: 127.0.0.1:8000
+        Connection: close
+        X-Powered-By: PHP/8.5.13
+        Cache-Control: no-cache, private
+        Date: Sat, 28 Nov 2026 23:46:58 GMT
+        Location: /
+        Content-Type: text/html; charset=utf-8
+
+    O status é 302 Found (redirecionamento temporário) e o cabeçalho que indica o destino é Location: [http://127.0.0.1:8000](http://127.0.0.1:8000). Isso corresponde ao mecanismo de redirecionamento HTTP estudado na Aula 01.
+
+2. Por que o link continuou funcionando depois que a URL mudou?
+
+Porque o helper route('sobre') resolve a URL dinamicamente a partir do nome da rota, e não do caminho fixo escrito no HTML.
