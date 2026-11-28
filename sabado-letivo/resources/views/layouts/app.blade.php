@@ -1,31 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('titulo', 'Oficina Mecânica')</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
-        nav { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ccc; }
-        nav a { margin-right: 14px; text-decoration: none; color: #0b5ed7; font-weight: bold; }
-        footer { margin-top: 32px; padding-top: 10px; border-top: 1px solid #ccc; color: #555; font-size: 0.9rem; }
-        .sucesso { background: #d1e7dd; color: #0f5132; padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; }
-        small.erro { color: #b02a37; display: block; margin-top: -10px; margin-bottom: 10px; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('titulo', 'Oficina Mecânica') | Oficina Mecânica</title>
+    <link rel="stylesheet" href="{{ asset('estilo.css') }}">
 </head>
 <body>
-    @include('partials.menu')
+<header class="cabecalho">
+    <div class="container barra">
+        <a class="marca" href="{{ route('inicio') }}"><span class="logo">⚙</span> Oficina Mecânica</a>
+        <nav aria-label="Navegação principal">
+            <a class="{{ request()->routeIs('inicio') ? 'ativo' : '' }}" href="{{ route('inicio') }}">Início</a>
+            <a class="{{ request()->routeIs('ordens.index', 'ordens.show') ? 'ativo' : '' }}" href="{{ route('ordens.index') }}">Ordens</a>
+            <a class="{{ request()->routeIs('ordens.create') ? 'ativo' : '' }}" href="{{ route('ordens.create') }}">Nova ordem</a>
+            <a class="{{ request()->routeIs('sobre') ? 'ativo' : '' }}" href="{{ route('sobre') }}">Sobre</a>
+        </nav>
+    </div>
+</header>
 
-    @if (session('sucesso'))
-        <div class="sucesso">{{ session('sucesso') }}</div>
+<main class="container conteudo">
+    @if ($errors->any())
+        <div class="alerta erro" role="alert">
+            {{ $errors->first() }}
+        </div>
     @endif
 
-    <main>
-        @yield('conteudo')
-    </main>
+    @if (session('erro'))
+        <div class="alerta erro" role="alert">
+            {{ session('erro') }}
+        </div>
+    @endif
 
-    <footer>
-        Desenvolvido por SEU NOME AQUI — Programação Web I (IFCE Boa Viagem)
-    </footer>
+    @if (session('sucesso'))
+        <div class="alerta sucesso" role="status">
+            {{ session('sucesso') }}
+        </div>
+    @endif
+
+    @yield('conteudo')
+</main>
+
+<footer class="rodape">
+    <div class="container">
+        <span>Oficina Mecânica · Programação Web I</span>
+        <a href="{{ route('ordens.json') }}">Dados em JSON</a>
+    </div>
+</footer>
+
+<script>
+for (const seletor of document.querySelectorAll('.seletor-servico')) {
+    const formulario = seletor.closest('form');
+    const atualizar = () => {
+        for (const grupo of formulario.querySelectorAll('.opcoes-servico')) {
+            const ativo = grupo.dataset.tipo === seletor.value;
+            grupo.hidden = !ativo;
+            for (const campo of grupo.querySelectorAll('input, select')) {
+                campo.disabled = !ativo;
+            }
+        }
+    };
+    seletor.addEventListener('change', atualizar);
+    atualizar();
+}
+</script>
 </body>
 </html>
