@@ -2,6 +2,24 @@ Atividade 01 -
 
 1. Qual é o Content-Type da rota /sobre ? E da /contato ? Por que são iguais, se uma devolve texto e a outra uma view?
 
+    ❯ curl -i http://127.0.0.1:8000/sobre
+        HTTP/1.1 200 OK
+        Host: 127.0.0.1:8000
+        Connection: close
+        X-Powered-By: PHP/8.5.13
+        Content-Type: text/html; charset=utf-8
+        Cache-Control: no-cache, private
+        Date: Sat, 28 Nov 2026 23:31:22 GMT
+
+    ❯ curl -i http://127.0.0.1:8000/contato
+        HTTP/1.1 200 OK
+        Host: 127.0.0.1:8000
+        Connection: close
+        X-Powered-By: PHP/8.5.13
+        Content-Type: text/html; charset=utf-8
+        Cache-Control: no-cache, private
+        Date: Sat, 28 Nov 2026 23:32:02 GMT
+
     Content-Type de /sobre e /contato: Ambos retornam text/html; charset=UTF-8 (ou text/html; charset=utf-8). São iguais porque, por padrão, quando uma rota no Laravel devolve uma string simples ou uma view renderizada, o framework encapsula a resposta em um objeto Response com cabeçalho padrão text/html.
 
 2. Na saída do route:list , o que significa cada coluna?
@@ -18,3 +36,23 @@ Atividade 01 -
     2ª coluna (URI): caminho da URL registrado (/sobre, /contato).
 
     3ª coluna (Nome / Ação): nome da rota (se houver) seguido da ação executada (Closure para funções anônimas ou Controller@metodo).
+
+Atividade 02 -
+
+1. Por que /produtos/abc devolve 404? Qual trecho do código causa isso?
+
+    ❯ curl -i http://127.0.0.1:8000/servicos/abc
+        HTTP/1.1 404 Not Found
+        Host: 127.0.0.1:8000
+        Connection: close
+        X-Powered-By: PHP/8.5.13
+        Cache-Control: no-cache, private
+        date: Sat, 28 Nov 2026 23:40:45 GMT
+        Content-Type: text/html; charset=utf-8
+
+    Porque o encadeamento ->whereNumber('id') restringe o parâmetro {id} a apenas dígitos numéricos ([0-9]+). Como abc não casa com essa expressão, o roteador ignora a rota e não encontra nenhuma outra correspondente, retornando 404 Not Found.
+
+2. O que o ? em {nome?} muda? O que acontece se você tirar o = 'visitante' e acessar /saudacao ?
+
+    O ? torna o segmento da URL opcional. Se você remover = 'visitante' da assinatura da função e acessar /saudacao, o PHP lança um erro ArgumentCountError (HTTP 500), pois a função exige um argumento que não foi fornecido pela rota.
+
