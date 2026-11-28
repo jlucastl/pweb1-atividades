@@ -57,4 +57,14 @@ class ServicoController extends Controller
             'indice' => $indice,
         ]);
     }
+
+    public function json()
+    {
+        $dados = array_map(
+            fn (Servico $servico) => $servico->paraArray(),
+            $this->itens()
+        );
+
+        return response()->json($dados);
+    }
 }
