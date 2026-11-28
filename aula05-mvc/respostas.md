@@ -74,4 +74,26 @@ Atividade 03 -
 
 2. Por que o link continuou funcionando depois que a URL mudou?
 
-Porque o helper route('sobre') resolve a URL dinamicamente a partir do nome da rota, e não do caminho fixo escrito no HTML.
+    Porque o helper route('sobre') resolve a URL dinamicamente a partir do nome da rota, e não do caminho fixo escrito no HTML.
+
+Atividade 04 -
+
+GET em /sobre (ou /quem-somos)  200 OK   Requisição bem-sucedida; o servidor encontrou a rota e devolveu o conteúdo.
+
+GET em /inicio	302 Found	Redirecionamento temporário para a URL indicada no cabeçalho Location.
+
+GET em /servicos/abc	404 Not Found	Recurso não encontrado; abc não atendeu whereNumber('id') e caiu no fallback.
+
+GET em /mensagem	405 Method Not Allowed	A rota existe, mas não aceita o verbo GET (apenas POST).
+
+POST em /mensagem pelo curl	419 Page Expired	A requisição POST foi bloqueada por falta de um token CSRF válido.
+
+1. O POST pelo curl devolveu 419. Que proteção é essa? Qual cookie da atividade 02 da aula anterior tem relação com ela? 
+
+    É a proteção CSRF (Cross-Site Request Forgery), que impede que sites maliciosos enviem formulários em nome do usuário autenticado. Ela se relaciona ao cookie XSRF-TOKEN (e à sessão laravel_session).
+
+2. Como um formulário da sua própria página consegue passar por essa proteção? (Você vai fazer isso na atividade 09.)
+
+    ```
+    Incluindo a diretiva @csrf dentro do <form>, que gera um <input type="hidden" name="_token" value="..."> validado pelo Laravel ao receber o POST.
+    ```

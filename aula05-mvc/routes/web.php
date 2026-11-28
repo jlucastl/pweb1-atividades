@@ -12,8 +12,12 @@ Route::get('/sobre', function () {
 
 Route::redirect('/inicio', '/');
 
+Route::post('/mensagem', function () {
+    return 'Mensagem recebida pela Oficina Mecânica';
+});
+
 Route::fallback(function () {
-    return response('Essa página não existe no sistema da Oficina Mecânica.', 404);
+    return response('Essa página não existe no sistema', 404);
 });
 
 Route::get('/contato', function () {
