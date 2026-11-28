@@ -67,4 +67,32 @@ class ServicoController extends Controller
 
         return response()->json($dados);
     }
+
+    public function create()
+    {
+        return view('servicos.create');
+    }
+
+    public function store(Request $request)
+    {
+        $dados = $request->validate([
+            'tipo' => 'required|in:revisao,troca_oleo,funilaria',
+            'nome' => 'required|min:3',
+            'valor_base' => 'required|numeric',
+        ]);
+
+        try {
+            $servico = $this->criar($dados);
+        } catch (InvalidArgumentException $e) {
+            return back()
+                ->withErrors(['valor_base' => $e->getMessage()])
+                ->withInput();
+        }
+
+        session()->push('servicos', $dados);
+
+        return redirect()
+            ->route('servicos.index')
+            ->with('sucesso', "{$servico->getNome()} cadastrado!");
+    }
 }
