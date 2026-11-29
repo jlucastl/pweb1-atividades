@@ -1,16 +1,12 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PaginaController;
 
-Route::get('/', function () {
-    return view('inicio');
-})->name('inicio');
+Route::get('/', [PaginaController::class, 'inicio'])->name('inicio');
 
-Route::get('/sobre', function () {
-    return view('sobre');
-})->name('sobre');
+Route::get('/sobre', [PaginaController::class, 'sobre'])->name('sobre');
 
-Route::redirect('/inicio', '/');
+Route::get('/contato', [PaginaController::class, 'contato'])->name('contato');
 
 Route::post('/mensagem', function () {
     return 'Mensagem recebida pela Oficina Mecânica';
@@ -19,10 +15,6 @@ Route::post('/mensagem', function () {
 Route::fallback(function () {
     return response('Essa página não existe no sistema', 404);
 });
-
-Route::get('/contato', function () {
-    return view('contato');
-})->name('contato');
 
 Route::get('/servicos/{id}', function (int $id) {
     return "Detalhes do serviço número {$id}";

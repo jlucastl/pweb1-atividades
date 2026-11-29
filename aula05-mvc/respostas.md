@@ -122,3 +122,30 @@ Atividade 06 -
 2. Por que usar @forelse em vez de @foreach com um @if separado?
 
     Porque combina o laço (@foreach) e o tratamento de lista vazia (@empty) em uma única estrutura mais limpa e legível, dispensando envolver o loop em um @if (count($lista) > 0) separado.
+
+Atividade 07 - 
+
+1. O que mudou na coluna de ação do route:list ?
+
+        GET|HEAD  / .............................................................................................................. inicio › PaginaController@inicio
+        GET|HEAD  contato ...................................................................................................... contato › PaginaController@contato
+        POST      mensagem ...................................................................................................................... routes/web.php:11
+        GET|HEAD  saudacao/{nome?} .............................................................................................................. routes/web.php:23
+        GET|HEAD  servicos ..................................................................................................... servicos.index › routes/web.php:27
+        GET|HEAD  servicos/{id} ................................................................................................................. routes/web.php:19
+        GET|HEAD  sobre ............................................................................................................ sobre › PaginaController@sobre
+        GET|HEAD  storage/{path} ............................. storage.local › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:111
+        PUT       storage/{path} ...................... storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:119
+        GET|HEAD  up .......................................................................................................... Illuminate\Foundation › HealthCheck
+        GET|HEAD  {fallbackPlaceholder} ......................................................................................................... routes/web.php:15
+
+    Antes aparecia Closure (função anônima); agora aparece o nome completo do controller e do método (PaginaController@inicio, PaginaController@sobre, PaginaController@contato).
+
+2. Qual é o namespace do PaginaController ? Por que ele bate com a pasta onde o arquivo está? (Lembre do PSR-4.)
+
+    O namespace é App\Http\Controllers. Pelo padrão PSR-4 configurado no composer.json ("App\\": "app/"), o autoloader traduz o namespace diretamente para o caminho de diretórios app/Http/Controllers/PaginaController.php.
+
+3. O que acontece se você errar o nome do método na rota (por exemplo, 'sobr' )? Teste, copie o erro e corrija.
+
+    Me retorna esse erro:
+        BadMethodCallException: Method App\Http\Controllers\PaginaController::sobr does not exist.
