@@ -14,6 +14,8 @@ Route::post('/mensagem', function () {
 });
 
 Route::get('/servicos', [ServicoController::class, 'index'])->name('servicos.index');
+Route::get('/servicos/create', [ServicoController::class, 'create'])->name('servicos.create');
+Route::post('/servicos', [ServicoController::class, 'store'])->name('servicos.store');
 Route::get('/servicos/{id}', [ServicoController::class, 'show'])
     ->whereNumber('id')
     ->name('servicos.show');

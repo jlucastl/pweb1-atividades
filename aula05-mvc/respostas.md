@@ -161,3 +161,17 @@ Atividade 08 -
 3. Quem chama o seu controller? Descreva o caminho desde a URL até a view.
 
     O navegador envia a requisição → public/index.php inicia o Laravel → o roteador consulta routes/web.php → o container do Laravel instancia ServicoController e chama o método (index ou show) → o controller monta os objetos de app/Domain e retorna view(...) → o Blade compila a view em HTML e devolve a resposta HTTP.
+
+Atividade 09 -
+
+1. Quando a validação falha, por que os campos continuam preenchidos? Quem faz isso?
+
+    Quando $request->validate() falha, o Laravel grava os valores digitados na sessão temporária (flash data) e redireciona de volta; o helper old('campo') recupera esses valores nos inputs.
+
+2. Por que o store redireciona em vez de mostrar uma view diretamente? (Pense no que acontece se o usuário apertar F5.)
+
+    Padrão Post/Redirect/Get (PRG): se retornasse uma view direto no POST, apertar F5 reenviaria o formulário e duplicaria o cadastro.
+
+3. Os itens cadastrados continuam lá depois que você fecha o navegador? Por quê? O que vai resolver isso nas próximas aulas?
+
+    Não (ou expiram ao encerrar a sessão), porque estão guardados apenas na sessão temporária, não em persistência definitiva. Nas próximas aulas isso será resolvido com banco de dados (Eloquent ORM / migrations).

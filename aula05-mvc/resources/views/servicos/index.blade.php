@@ -8,6 +8,7 @@
             <div class="eyebrow">CATÁLOGO DE SERVIÇOS</div>
             <h1>Serviços da oficina</h1>
             <p>Valores calculados dinamicamente conforme o tipo de serviço.</p>
+            <a class="botao" href="{{ route('servicos.create') }}">+ Novo serviço</a>
         </div>
     </div>
 
@@ -28,10 +29,10 @@
                     @forelse ($servicos as $id => $servico)
                         <tr>
                             <td><strong>#{{ $id }}</strong></td>
-                            <td><span class="etiqueta aberta">{{ $servico->getNomeTipo() }}</span></td>
-                            <td>{{ $servico->getDescricao() }}</td>
-                            <td>R$ {{ number_format($servico->getPrecoBase(), 2, ',', '.') }}</td>
-                            <td><strong>R$ {{ number_format($servico->calcularValor(), 2, ',', '.') }}</strong></td>
+                            <td><span class="etiqueta aberta">{{ is_object($servico) ? $servico->getNomeTipo() : ($servico['nome'] ?? 'Serviço') }}</span></td>
+                            <td>{{ is_object($servico) ? $servico->getDescricao() : ($servico['descricao'] ?? '') }}</td>
+                            <td>R$ {{ number_format(is_object($servico) ? $servico->getPrecoBase() : ($servico['preco'] ?? 0), 2, ',', '.') }}</td>
+                            <td><strong>R$ {{ number_format(is_object($servico) ? $servico->calcularValor() : ($servico['preco'] ?? 0), 2, ',', '.') }}</strong></td>
                             <td><a href="{{ route('servicos.show', $id) }}">Detalhes</a></td>
                         </tr>
                     @empty

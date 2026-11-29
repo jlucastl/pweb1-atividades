@@ -6,15 +6,15 @@
     <div class="linha-titulo titulo-pagina">
         <div>
             <div class="eyebrow">SERVIÇO #{{ $id }}</div>
-            <h1>{{ $servico->getDescricao() }}</h1>
+            <h1>{{ is_object($servico) ? $servico->getDescricao() : ($servico['descricao'] ?? 'Serviço') }}</h1>
             <p>Detalhamento técnico e cálculo do orçamento.</p>
         </div>
-        <span class="etiqueta aberta">{{ $servico->getNomeTipo() }}</span>
+        <span class="etiqueta aberta">{{ is_object($servico) ? $servico->getNomeTipo() : ($servico['tipo'] ?? 'Tipo desconhecido') }}</span>
     </div>
 
     <section class="cartao">
         <h2>Composição do valor</h2>
-        <p><strong>Preço base:</strong> R$ {{ number_format($servico->getPrecoBase(), 2, ',', '.') }}</p>
+        <p><strong>Preço base:</strong> R$ {{ number_format((float) (is_object($servico) ? $servico->getPrecoBase() : ($servico['preco_base'] ?? $servico['preco'] ?? 0)), 2, ',', '.') }}</p>
 
         @if ($servico instanceof \App\Domain\Revisao)
             <p><strong>Nível da revisão:</strong> {{ ucfirst($servico->getNivel()) }} ({{ $servico->getNivel() === 'completa' ? '+50%' : 'sem acréscimo' }})</p>
@@ -26,7 +26,7 @@
 
         <div class="total">
             <span>Valor final calculado</span>
-            <strong>R$ {{ number_format($servico->calcularValor(), 2, ',', '.') }}</strong>
+            <strong>R$ {{ number_format((float) (is_object($servico) ? $servico->calcularValor() : ($servico['preco_base'] ?? $servico['preco'] ?? 0)), 2, ',', '.') }}</strong>
         </div>
     </section>
 
