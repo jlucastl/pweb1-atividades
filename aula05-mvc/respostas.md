@@ -97,3 +97,28 @@ POST em /mensagem pelo curl	419 Page Expired	A requisição POST foi bloqueada p
     ```
     Incluindo a diretiva @csrf dentro do <form>, que gera um <input type="hidden" name="_token" value="..."> validado pelo Laravel ao receber o POST.
     ```
+
+Atividade 05 -
+
+1. O HTML que o navegador recebeu ( Ctrl+U ) tem @extends ou @yield ? Por quê? Quem transformou o Blade em HTML?
+
+    Não. O navegador recebe apenas HTML puro. Quem transforma as diretivas Blade em código PHP e depois em HTML é o motor de templates Blade no lado do servidor (gerando arquivos compilados em storage/framework/views).
+
+2. Por que o CSS fica em public/css , e não em resources/views ? (Lembre do papel da pasta public/ .)
+
+    Porque public/ é a única pasta exposta diretamente pelo servidor web (Document Root). Arquivos em resources/views são protegidos e não podem ser acessados diretamente pelo navegador.
+
+3. O que acontece se você esquecer o @endsection ? Teste, copie o erro e corrija.
+
+Me foi retornado o seguinte erro:
+    ParseError / syntax error, unexpected end of file
+
+Atividade 06 - 
+
+1. Qual a diferença entre {{ }} e {!! !!} ? Qual função da Aula 02 o {{ }} usa por baixo?
+
+    escapa caracteres especiais HTML antes de imprimir, prevenindo ataques XSS; internamente o Laravel usa e(), que chama htmlspecialchars() do PHP. Já {!! !!} imprime o conteúdo bruto sem escapar, permitindo que tags e <script> sejam executados pelo navegador.
+
+2. Por que usar @forelse em vez de @foreach com um @if separado?
+
+    Porque combina o laço (@foreach) e o tratamento de lista vazia (@empty) em uma única estrutura mais limpa e legível, dispensando envolver o loop em um @if (count($lista) > 0) separado.

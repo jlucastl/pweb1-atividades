@@ -7,6 +7,7 @@
             <a class="{{ request()->routeIs('inicio') ? 'ativo' : '' }}" href="{{ route('inicio') }}">Início</a>
             <a class="{{ request()->routeIs('sobre') ? 'ativo' : '' }}" href="{{ route('sobre') }}">Sobre</a>
             <a class="{{ request()->routeIs('contato') ? 'ativo' : '' }}" href="{{ route('contato') }}">Contato</a>
+            <a class="{{ request()->routeIs('servicos.*') ? 'ativo' : '' }}" href="{{ route('servicos.index') }}">Serviços</a>
         </nav>
     </div>
 </header>

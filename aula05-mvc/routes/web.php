@@ -31,3 +31,13 @@ Route::get('/servicos/{id}', function (int $id) {
 Route::get('/saudacao/{nome?}', function (string $nome = 'visitante') {
     return "Olá, {$nome}! Bem-vindo à Oficina Mecânica.";
 });
+
+Route::get('/servicos', function () {
+    $servicos = [
+        ['nome' => 'Inspeção rápida de pneus', 'preco' => 25.0],
+        ['nome' => 'Troca de óleo 5W30', 'preco' => 180.0],
+        ['nome' => 'Revisão completa de 10.000 km', 'preco' => 350.0],
+    ];
+
+    return view('servicos.index', ['servicos' => $servicos]);
+})->name('servicos.index');
