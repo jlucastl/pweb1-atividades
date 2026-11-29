@@ -149,3 +149,15 @@ Atividade 07 -
 
     Me retorna esse erro:
         BadMethodCallException: Method App\Http\Controllers\PaginaController::sobr does not exist.
+
+Atividade 08 - 
+
+1. Na listagem, o mesmo método dá resultados diferentes para cada item. Que conceito da Aula 03 é esse?
+    Polimorfismo (com sobrescrita de método): Revisao, TrocaOleo e Funilaria implementam calcularValor() cada uma com sua própria fórmula.   
+
+2. O que o abort(404) faz? Qual status aparece no curl.exe -i de /produtos/99 ?
+    Interrompe imediatamente a execução do controller lançando uma exceção HTTP 404. No curl.exe -i de /servicos/99, o status devolvido é 404 Not Found.
+
+3. Quem chama o seu controller? Descreva o caminho desde a URL até a view.
+
+    O navegador envia a requisição → public/index.php inicia o Laravel → o roteador consulta routes/web.php → o container do Laravel instancia ServicoController e chama o método (index ou show) → o controller monta os objetos de app/Domain e retorna view(...) → o Blade compila a view em HTML e devolve a resposta HTTP.

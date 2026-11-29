@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PaginaController;
+use App\Http\Controllers\ServicoController;
 
 Route::get('/', [PaginaController::class, 'inicio'])->name('inicio');
 
@@ -12,24 +13,15 @@ Route::post('/mensagem', function () {
     return 'Mensagem recebida pela Oficina Mecânica';
 });
 
+Route::get('/servicos', [ServicoController::class, 'index'])->name('servicos.index');
+Route::get('/servicos/{id}', [ServicoController::class, 'show'])
+    ->whereNumber('id')
+    ->name('servicos.show');
+
 Route::fallback(function () {
     return response('Essa página não existe no sistema', 404);
 });
 
-Route::get('/servicos/{id}', function (int $id) {
-    return "Detalhes do serviço número {$id}";
-})->whereNumber('id');
-
 Route::get('/saudacao/{nome?}', function (string $nome = 'visitante') {
     return "Olá, {$nome}! Bem-vindo à Oficina Mecânica.";
 });
-
-Route::get('/servicos', function () {
-    $servicos = [
-        ['nome' => 'Inspeção rápida de pneus', 'preco' => 25.0],
-        ['nome' => 'Troca de óleo 5W30', 'preco' => 180.0],
-        ['nome' => 'Revisão completa de 10.000 km', 'preco' => 350.0],
-    ];
-
-    return view('servicos.index', ['servicos' => $servicos]);
-})->name('servicos.index');
