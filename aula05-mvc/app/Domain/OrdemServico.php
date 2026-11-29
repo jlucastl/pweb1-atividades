@@ -9,9 +9,12 @@ use Exception;
 class OrdemServico
 {
     private int $id;
+
     private Veiculo $veiculo;
+
     /** @var Servico[] */
     private array $servicos = [];
+
     private string $status;
 
     public function __construct(int $id, Veiculo $veiculo, string $status = 'aberta')
@@ -19,7 +22,7 @@ class OrdemServico
         if ($id < 1) {
             throw new Exception('O ID da ordem de serviço deve ser positivo.');
         }
-        if (!in_array($status, ['aberta', 'concluida'], true)) {
+        if (! in_array($status, ['aberta', 'concluida'], true)) {
             throw new Exception('Status inválido para a ordem de serviço.');
         }
 
@@ -63,6 +66,7 @@ class OrdemServico
         foreach ($this->servicos as $servico) {
             $total += $servico->calcularValor();
         }
+
         return round($total, 2);
     }
 
@@ -80,5 +84,23 @@ class OrdemServico
             'servicos' => array_map(fn (Servico $s) => $s->paraArray(), $this->servicos),
             'total' => $this->calcularTotal(),
         ];
+    }
+
+    public static function deArray(array $dados): OrdemServico
+    {
+        $ordem = new OrdemServico(
+            (int) $dados['id'],
+            Veiculo::deArray($dados['veiculo'])
+        );
+
+        foreach ($dados['servicos'] ?? [] as $dadosServico) {
+            $ordem->adicionarServico(Servico::deArray($dadosServico));
+        }
+
+        if (($dados['status'] ?? 'aberta') === 'concluida') {
+            $ordem->concluir();
+        }
+
+        return $ordem;
     }
 }

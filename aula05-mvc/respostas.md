@@ -175,3 +175,32 @@ Atividade 09 -
 3. Os itens cadastrados continuam lá depois que você fecha o navegador? Por quê? O que vai resolver isso nas próximas aulas?
 
     Não (ou expiram ao encerrar a sessão), porque estão guardados apenas na sessão temporária, não em persistência definitiva. Nas próximas aulas isso será resolvido com banco de dados (Eloquent ORM / migrations).
+
+Atividade 10 - 
+
+index	GET	/ordens	ordens.index	Listar todas as ordens de serviço
+
+create	GET	/ordens/create	ordens.create	Exibir o formulário de criação de ordem
+
+store	POST	/ordens	ordens.store	Validar e salvar uma nova ordem
+
+show	GET	/ordens/{orden}	ordens.show	Exibir os detalhes de uma ordem específica
+
+edit	GET	/ordens/{orden}/edit	ordens.edit	Exibir o formulário de edição de uma ordem
+
+update	PUT|PATCH	/ordens/{orden}	ordens.update	Atualizar os dados de uma ordem existente
+
+destroy	DELETE	/ordens/{orden}	ordens.destroy	Excluir uma ordem existente
+
+1. HTML só envia formulários com GET ou POST. Como o Laravel sabe que o botão de excluir é um DELETE?
+    ```
+    Por meio de Method Spoofing: a diretiva @method('DELETE') cria um campo oculto <input type="hidden" name="_method" value="DELETE"> dentro do formulário POST, que o Laravel intercepta e trata como requisição DELETE.
+    ```
+
+2. Qual status o curl.exe -X DELETE devolveu? Por quê?
+
+    419 Page Expired, porque rotas que alteram estado (POST, PUT, PATCH, DELETE) em routes/web.php passam pelo middleware CSRF e exigem um token válido.
+
+3. Compare: quantas linhas de rota você escreveu na atividade 09 para duas ações, e quantas aqui para sete? Que vantagem e que cuidado isso traz?
+
+    Na Atividade 09 foram necessárias 2 linhas de rota para 2 ações (create e store), enquanto aqui 1 única linha (Route::resource) gerou 7 rotas padronizadas. A vantagem é produtividade e convenção REST consistente; o cuidado é que todas as 7 rotas ficam expostas automaticamente — se você não implementar edit e update, convém restringir com ->except(['edit', 'update']) ou tratar com abort(404).

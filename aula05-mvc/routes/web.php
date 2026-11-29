@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\PaginaController;
 use App\Http\Controllers\ServicoController;
+use App\Http\Controllers\OrdemController;
 
 Route::get('/', [PaginaController::class, 'inicio'])->name('inicio');
 
@@ -19,6 +20,8 @@ Route::post('/servicos', [ServicoController::class, 'store'])->name('servicos.st
 Route::get('/servicos/{id}', [ServicoController::class, 'show'])
     ->whereNumber('id')
     ->name('servicos.show');
+
+Route::resource('ordens', OrdemController::class);
 
 Route::fallback(function () {
     return response('Essa página não existe no sistema', 404);
