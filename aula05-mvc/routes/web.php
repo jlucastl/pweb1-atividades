@@ -3,11 +3,11 @@
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('inicio');
+})->name('inicio');
 
 Route::get('/sobre', function () {
-    return 'Sistema da Oficina Mecânica';
+    return view('sobre');
 })->name('sobre');
 
 Route::redirect('/inicio', '/');
@@ -22,7 +22,7 @@ Route::fallback(function () {
 
 Route::get('/contato', function () {
     return view('contato');
-});
+})->name('contato');
 
 Route::get('/servicos/{id}', function (int $id) {
     return "Detalhes do serviço número {$id}";
