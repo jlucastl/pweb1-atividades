@@ -1,58 +1,117 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Atividade do Sábado Letivo — Programação Web I
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Identificação
 
-## About Laravel
+- **Aluno:** João Lucas Teixeira Leite
+- **Disciplina:** Programação Web I — Tecnologia em ADS (IFCE Campus Boa Viagem)
+- **Professor:** Prof. Dr. Renato William Rodrigues de Souza
+- **Data:** 28/11/2026
+- **Tema escolhido:** Tema 12 — Oficina Mecânica
+- **Problema que o sistema resolve:** Organizar o cadastro, a listagem, o acompanhamento e o cálculo automático de valores de serviços e ordens de serviço de uma oficina mecânica, aplicando orientação a objetos em PHP integrada à arquitetura MVC do Laravel.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Classes do domínio (R02)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Localização: `app/Domain/Oficina/` (namespace `App\Domain\Oficina`, com `declare(strict_types=1);`, atributos `private`, validação com `InvalidArgumentException` e método `paraArray()`).
 
-## Learning Laravel
+| Classe | Mãe ou filha | O que o método polimórfico (`calcularValor`) faz |
+| :--- | :--- | :--- |
+| `Servico` | Mãe (`abstract`) | Define o contrato abstrato `calcularValor(float $quantidade): float` e `tipo(): string`, valida `valor_base > 0` no construtor e fornece `paraArray()`. |
+| `TrocaOleo` | Filha (`extends Servico`) | Calcula o valor da troca de óleo (por litro) multiplicando o valor base pela quantidade de litros informada (incluindo taxa fixa de serviço/filtro, quando aplicável). |
+| `Revisao` | Filha (`extends Servico`) | Calcula o valor da revisão multiplicando o `valor_base` pela quantidade/etapas informadas (ex.: `250.0 * 2 = 500.0`). |
+| `Funilaria` | Filha (`extends Servico`) | Calcula o valor da funilaria multiplicando o `valor_base` pela quantidade/horas e aplicando o acréscimo de 15% sobre o total (ex.: `300.0 * 2 * 1.15 = 690.0`). |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Rotas do sistema (R10)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Arquivo: `routes/web.php`
 
-## Agentic Development
+| Verbo | Endereço | Nome | Quem atende |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/` | `inicio` | `OrdemServicoController@inicio` |
+| `GET` | `/sobre` | `sobre` | `OrdemServicoController@sobre` |
+| `GET` | `/status` | `status` | Closure (retorna JSON `200` com `sistema`, `tema`, `autor` e `versao`) |
+| `GET` | `/manutencao` | `manutencao` | Closure (retorna texto `503 Service Unavailable`) |
+| `ANY` | `/inicio` | `—` | `RedirectController` (`Route::redirect`, status `302` para `/`) |
+| `GET` | `/simular/{quantidade}` | `simular` | Closure (instancia `TrocaOleo`, calcula valor e retorna texto `200`) |
+| `GET` | `/ordens` | `ordens.index` | `OrdemServicoController@index` |
+| `GET` | `/ordens/nova` | `ordens.create` | `OrdemServicoController@create` |
+| `POST` | `/ordens` | `ordens.store` | `OrdemServicoController@store` |
+| `GET` | `/ordens/json` | `ordens.json` | `OrdemServicoController@jsonLista` |
+| `GET` | `/ordens/{id}` | `ordens.show` | `OrdemServicoController@show` |
+| `GET` | `/ordens/{id}/json` | `ordens.json.show` | `OrdemServicoController@jsonDetalhe` |
+| `POST` | `/ordens/{id}/servicos` | `ordens.servicos.store` | `OrdemServicoController@adicionarServico` |
+| `POST` | `/ordens/{id}/concluir` | `ordens.concluir` | `OrdemServicoController@concluir` |
+| `GET` | `/{fallbackPlaceholder}` | `—` | Closure (`Route::fallback`, retorna view `404` personalizada) |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## Estrutura dos arquivos da atividade
 
-php artisan boost:install
+```text
+sabado-letivo/
+├── .entregaveis
+├── README.md
+├── respostas.md
+├── prompts.md
+├── app/
+│   ├── Domain/Oficina/
+│   │   ├── Servico.php
+│   │   ├── TrocaOleo.php
+│   │   ├── Revisao.php
+│   │   └── Funilaria.php
+│   └── Http/Controllers/
+│       └── OrdemServicoController.php
+├── public/
+│   └── estilo.css
+├── resources/views/
+│   ├── layouts/app.blade.php
+│   ├── ordens/
+│   │   ├── index.blade.php
+│   │   ├── create.blade.php
+│   │   └── show.blade.php
+│   ├── errors/404.blade.php
+│   ├── inicio.blade.php
+│   └── sobre.blade.php
+├── routes/web.php
+└── storage/app/ordens.json
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Como executar e testar
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Iniciar o servidor
+```bash
+composer install
+php artisan serve
+```
+Acesse no navegador: `http://127.0.0.1:8000`
 
-## Code of Conduct
+*(Observação de ambiente: `SESSION_DRIVER=file` configurado no `.env`, com persistência das ordens em `storage/app/ordens.json`.)*
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Testar classes de domínio no Tinker (R02)
+```bash
+php artisan tinker
+```
 
-## Security Vulnerabilities
+### 3. Verificar rotas e endpoints HTTP (R03, R06, R07, R08 e R10)
+```powershell
+php artisan route:list --except-vendor
+curl.exe -i http://127.0.0.1:8000/status
+curl.exe -i http://127.0.0.1:8000/manutencao
+curl.exe -i http://127.0.0.1:8000/inicio
+curl.exe -i http://127.0.0.1:8000/ordens/json
+curl.exe -i http://127.0.0.1:8000/ordens/99
+curl.exe -i http://127.0.0.1:8000/qualquer-coisa
+curl.exe -i -X POST http://127.0.0.1:8000/ordens
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Documentação complementar
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **`respostas.md`:** saídas do `tinker`, respostas HTTP do `curl.exe -i`, `route:list`, fluxo de requisições MVC e perguntas de revisão (R02 a R10).
+- **`prompts.md`:** diário de uso do LLM, tabela de casos de teste no `tinker` e verificação na documentação oficial do Laravel (R09).
