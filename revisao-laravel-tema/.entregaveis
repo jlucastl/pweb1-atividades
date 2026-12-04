@@ -1,0 +1,13 @@
+README.md
+respostas.md
+prompts.md
+routes/web.php
+app/Domain/Oficina/Servico.php
+app/Http/Controllers/ServicoController.php
+resources/views/layouts/app.blade.php
+resources/views/partials/menu.blade.php
+resources/views/inicio.blade.php
+resources/views/nao-encontrada.blade.php
+resources/views/servicos/index.blade.php
+resources/views/servicos/show.blade.php
+resources/views/servicos/create.blade.php
