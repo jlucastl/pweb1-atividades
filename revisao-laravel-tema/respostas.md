@@ -208,3 +208,20 @@ a) A saída do git diff --no-index. Quais linhas mudaram e por quê? (Se o grupo
 b) O que deixou de se repetir no web.php? Quantas linhas ele tinha antes e quantas tem agora?
 
    Deixou de se repetir o nome da classe do controller (OrdemServicoController::class e PaginaController::class), o prefixo do caminho (/ordens) e o prefixo do nome (ordens.). (Informe a quantidade exata de linhas do routes/web.php antes e depois — no PowerShell você confere com (Get-Content routes/web.php).Count.)
+
+# Atividade 7 -
+
+a) A saída de php artisan route:list --path=admin.
+
+  GET|HEAD   admin ............................................................................................................................... admin.painel › AdminController@painel
+  GET|HEAD   admin/ajuda ................................................................................................................................................... admin.ajuda
+  POST       admin/limpar ........................................................................................................................ admin.limpar › AdminController@limpar
+
+
+b) Cadastre dois itens, abra o painel, limpe e abra a lista de novo. O que aconteceu em cada passo?
+
+   (1) cadastrei dois serviços de tipos diferentes; (2) no /admin, apareceu o total 2 e a contagem separada por tipo; (3) ao clicar em "Limpar cadastros", o POST /admin/limpar executou session()->forget('ordens') e redirecionou ao painel com a mensagem "Cadastros apagados." e total 0; (4) ao abrir a lista /ordens, apenas os itens fixos do controller continuaram aparecendo.
+
+c) Tire o ponto de name('admin.') e rode o route:list de novo. O que mudou? O que quebrou no menu? Devolva o ponto.
+
+   Ao remover o ponto de name('admin.'), o Laravel concatenou o prefixo direto no nome das rotas, criando adminpainel, adminlimpar e adminajuda. No navegador, o menu quebrou com Route [admin.painel] not defined, porque o route('admin.painel') exige o ponto separador.

@@ -4,9 +4,11 @@ use App\Http\Controllers\OrdemServicoController;
 use App\Http\Controllers\PaginaController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
+
+Route::get('/', [OrdemServicoController::class, 'inicio'])->name('inicio');
 
 Route::controller(PaginaController::class)->group(function () {
-    Route::get('/', 'inicio')->name('inicio');
     Route::match(['get', 'post'], '/contato', 'contato')->name('contato');
 });
 
@@ -40,7 +42,7 @@ Route::controller(OrdemServicoController::class)
     ->name('ordens.')
     ->group(function () {
         Route::get('/', 'index')->name('index');
-        Route::get('/json', 'json')->name('json');
+        Route::get('/json', 'jsonLista')->name('json');
         Route::get('/nova', 'create')->name('create');
         Route::post('/', 'store')->name('store');
         Route::get('/{indice}', 'show')->whereNumber('indice')->name('show');
@@ -48,6 +50,24 @@ Route::controller(OrdemServicoController::class)
             ->whereNumber('indice')
             ->where('quantidade', '[0-9]+(\.[0-9]+)?')
             ->name('simular');
+        Route::post('/{indice}/servicos', 'adicionarServico')
+            ->whereNumber('indice')
+            ->name('servicos.store');
+        Route::post('/{indice}/concluir', 'concluir')
+            ->whereNumber('indice')
+            ->name('concluir');
+        Route::get('/{indice}/json', 'jsonDetalhe')
+            ->whereNumber('indice')
+            ->name('json.show');
+    });
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->controller(AdminController::class)
+    ->group(function () {
+        Route::get('/', 'painel')->name('painel');
+        Route::post('/limpar', 'limpar')->name('limpar');
+        Route::view('/ajuda', 'admin.ajuda')->name('ajuda');
     });
 
 Route::fallback(function () {
