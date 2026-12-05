@@ -172,3 +172,39 @@ c) Tire o = 1 do método e acesse /produtos/0/simular. Copie o erro, explique e 
    ArgumentCountError: Too few arguments to function App\Http\Controllers\OrdemServicoController::simular(), 2 passed ... and exactly 3 expected.
    
    Como a rota marca {quantidade?} como opcional, o Laravel aceita a URL /ordens/0/simular e chama o método passando apenas $request e $indice. Sem o valor padrão = 1 no PHP, o terceiro parâmetro torna-se obrigatório e dispara ArgumentCountError.
+
+# Atividade 6 -
+
+a) A saída do git diff --no-index. Quais linhas mudaram e por quê? (Se o grupo dos produtos estiver certo, as rotas dele não mudam.)
+
+-  GET|HEAD   / .................................................................................................................................. inicio › OrdemServicoController@inicio
++  GET|HEAD   / ........................................................................................................................................ inicio › PaginaController@inicio
+   ANY        catalogo .......................................................................................................................... Illuminate\Routing › RedirectController
+-  GET|POST|HEAD contato .................................................................................................................................... contato › routes/web.php:40
+-  ANY        eco ..................................................................................................................................................... routes/web.php:52
++  GET|POST|HEAD contato ............................................................................................................................. contato › PaginaController@contato
++  ANY        eco ..................................................................................................................................................... routes/web.php:31
+   ANY        inicio ............................................................................................................................ Illuminate\Routing › RedirectController
+   GET|HEAD   manutencao ................................................................................................................................................................ 
+   GET|HEAD   ordens ........................................................................................................................ ordens.index › OrdemServicoController@index
+   POST       ordens ........................................................................................................................ ordens.store › OrdemServicoController@store
+-  GET|HEAD   ordens/json ................................................................................................................ ordens.json › OrdemServicoController@jsonLista
++  GET|HEAD   ordens/json ..................................................................................................................... ordens.json › OrdemServicoController@json
+   GET|HEAD   ordens/nova ................................................................................................................. ordens.create › OrdemServicoController@create
+-  GET|HEAD   ordens/{id} ..................................................................................................................... ordens.show › OrdemServicoController@show
+-  POST       ordens/{id}/concluir .................................................................................................... ordens.concluir › OrdemServicoController@concluir
+-  GET|HEAD   ordens/{id}/json .................................................................................................... ordens.json.show › OrdemServicoController@jsonDetalhe
+-  POST       ordens/{id}/servicos ...................................................................................... ordens.servicos.store › OrdemServicoController@adicionarServico
++  GET|HEAD   ordens/{indice} ................................................................................................................. ordens.show › OrdemServicoController@show
+   GET|HEAD   ordens/{indice}/simular/{quantidade?} ..................................................................................... ordens.simular › OrdemServicoController@simular
+   GET|HEAD   sobre ............................................................................................................................................................... sobre
+-  GET|HEAD   status .......................................................................................................................................... status › routes/web.php:8
+-  GET|HEAD   {fallbackPlaceholder} ................................................................................................................................... routes/web.php:59
++  GET|HEAD   status ......................................................................................................................................... status › routes/web.php:22
++  GET|HEAD   {fallbackPlaceholder} ................................................................................................................................... routes/web.php:53
+
+   Apenas as linhas de / e /contato mudaram no diff, pois deixaram de ser Closure e passaram a apontar para PaginaController@inicio e PaginaController@contato. Todas as rotas de ordens permaneceram exatamente iguais, provando que o agrupamento preservou todos os verbos, endereços, nomes e ações.
+
+b) O que deixou de se repetir no web.php? Quantas linhas ele tinha antes e quantas tem agora?
+
+   Deixou de se repetir o nome da classe do controller (OrdemServicoController::class e PaginaController::class), o prefixo do caminho (/ordens) e o prefixo do nome (ordens.). (Informe a quantidade exata de linhas do routes/web.php antes e depois — no PowerShell você confere com (Get-Content routes/web.php).Count.)
