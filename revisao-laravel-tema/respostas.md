@@ -253,3 +253,25 @@ c) O que apareceu em /produtos/abc antes e depois do Route::pattern? Por que o p
 d) Antes do Route::pattern, por que o redirecionamento de /produtos/novo precisava car acima do resource? E depois do Route::pattern, ainda precisa? Teste mudando a linha de lugar.
 
    Antes do Route::pattern, o redirecionamento de /ordens/nova precisava ficar acima do resource porque, caso ficasse abaixo, a rota GET ordens/{indice} capturaria "nova" como se fosse um {indice} (causando TypeError). Depois do Route::pattern, ele não precisa mais ficar acima: ao mover a linha para baixo do resource, /ordens/nova continuou redirecionando com 301 porque "nova" não é numérico e é ignorado pela rota ordens/{indice}.
+
+Atividade 9 -
+
+a) php artisan route:list --name=NOME-DA-ENTIDADE.
+
+  GET|HEAD       mecanicos .................................................................................................................. mecanicos.index › MecanicoController@index
+  GET|HEAD       mecanicos/{mecanico} ......................................................................................................... mecanicos.show › MecanicoController@show
+
+b) Aqui você usou except; na Tarefa 08, only. Reescreva cada um com o outro método. Quando cada um ca mais curto?
+
+   Route::resource('ordens', OrdemServicoController::class)
+      ->except(['edit', 'update', 'destroy'])
+      ->parameters(['ordens' => 'indice']);
+
+   Route::resource('mecanicos', MecanicoController::class)
+      ->only(['index', 'show']);
+
+   Quando cada um fica mais curto: ->only(...) fica mais curto quando queremos manter poucas rotas (1 a 3 das 7), como na Tarefa 09; ->except(...) fica mais curto quando queremos manter a maioria das rotas (4 a 6 das 7), como na Tarefa 08.
+
+c) Acesse /barracas/create: qual rota atendeu? (Veja o route:list.) Na Aula 05 (A10), o resource tinha as 7 rotas. Por que não deixar as 7 aqui, com os métodos vazios?
+
+   Ao acessar /mecanicos/create, quem atendeu foi a rota GET /mecanicos/{mecanico} (MecanicoController@show / mecanicos.show). Como a rota create foi removida pelo ->except e o parâmetro {mecanico} não possui restrição numérica no Route::pattern, a palavra "create" casou com {mecanico} e chegou ao método show() (que chamou abort(404)). Não devemos deixar as 7 rotas ativas com métodos vazios porque isso expõe URLs inúteis que respondem 200 OK em branco (ou geram erros inesperados), polui o route:list, confunde quem mantém o código e amplia desnecessariamente a superfície de ataque.

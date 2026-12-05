@@ -5,6 +5,7 @@ use App\Http\Controllers\PaginaController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\MecanicoController;
 
 Route::get('/', [OrdemServicoController::class, 'inicio'])->name('inicio');
 
@@ -69,6 +70,9 @@ Route::prefix('admin')
         Route::post('/limpar', 'limpar')->name('limpar');
         Route::view('/ajuda', 'admin.ajuda')->name('ajuda');
     });
+
+Route::resource('mecanicos', MecanicoController::class)
+    ->except(['create', 'store', 'edit', 'update', 'destroy']);
 
 Route::fallback(function () {
     return response()->view('nao-encontrada', [], 404);
