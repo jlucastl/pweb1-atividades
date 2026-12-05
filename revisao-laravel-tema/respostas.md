@@ -76,3 +76,43 @@ c) No -v, aparece o grupo de middleware web. Três recursos usados no sábado (e
    Proteção CSRF (@csrf): valida o token oculto dos formulários POST e bloqueia envios sem token com erro 419.
 
    Compartilhamento de erros de validação (@error e old()): mantém os erros do validate() e os dados antigos preenchidos após o redirecionamento back()->withInput().
+
+# Atividade 2 -
+
+a) curl.exe -I de /catalogo e de /inicio (o 302 do sábado): primeira linha e Location. Qual a diferença entre os dois códigos? Por que /catalogo merece um 301?
+
+❯ curl -I http://127.0.0.1:8000/catalogo
+   HTTP/1.1 301 Moved Permanently
+   Host: 127.0.0.1:8000
+   Connection: close
+   X-Powered-By: PHP/8.5.13
+   Date: Sat, 05 Dec 2026 00:40:24 GMT
+   Location: /ordens
+   Content-Type: text/html; charset=utf-8
+
+❯ curl -I http://127.0.0.1:8000/inicio
+   HTTP/1.1 302 Found
+   Host: 127.0.0.1:8000
+   Connection: close
+   X-Powered-By: PHP/8.5.13
+   Cache-Control: no-cache, private
+   Date: Sat, 05 Dec 2026 00:44:05 GMT
+   Location: /
+
+   Explicação: O código 301 (Moved Permanently) indica mudança definitiva de endereço, permitindo que navegadores e mecanismos de busca armazenem o novo destino em cache. O 302 (Found) indica redirecionamento temporário, mantendo o endereço original como válido. /catalogo merece 301 porque representa uma URL antiga descontinuada que foi substituída permanentemente por /ordens.
+
+b) curl.exe -i de /manutencao: primeira linha e Content-Type. O que mudou em relação ao sábado?
+
+❯ curl -i http://127.0.0.1:8000/manutencao
+   HTTP/1.1 503 Service Unavailable
+   Host: 127.0.0.1:8000
+   Connection: close
+   X-Powered-By: PHP/8.5.13
+   Cache-Control: no-cache, private
+   Date: Sat, 05 Dec 2026 00:45:02 GMT
+   Content-Type: text/html; charset=utf-8
+
+   No sábado, /manutencao usava uma closure devolvendo apenas texto simples (Sistema em manutenção) com status 503. Agora, Route::view entrega uma página HTML completa renderizada pelo Blade com o layout do sistema, preservando o código HTTP 503.
+
+c) Quando usar Route::view e quando é preciso um controller?
+   Usa-se Route::view quando a página apenas exibe uma view estática (no máximo recebendo dados fixos e um código de status), sem precisar de lógica de negócio. Usa-se um controller quando é preciso processar regras, instanciar classes do domínio, ler/gravar na sessão ou banco de dados, validar formulários ou decidir dinamicamente qual resposta devolver.

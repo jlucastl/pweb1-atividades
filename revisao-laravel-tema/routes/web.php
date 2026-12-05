@@ -11,10 +11,7 @@ Route::get('/status', function () {
     ]);
 })->name('status');
 
-Route::get('/manutencao', function () {
-    return response('Sistema em manutenção. Tente novamente em breve.', 503)
-        ->header('Content-Type', 'text/plain; charset=UTF-8');
-})->name('manutencao');
+Route::view('/manutencao', 'manutencao', [], 503);
 
 Route::redirect('/inicio', '/', 302);
 
@@ -37,7 +34,12 @@ Route::get('/ordens/{id}', [OrdemServicoController::class, 'show'])->whereNumber
 Route::get('/ordens/{id}/json', [OrdemServicoController::class, 'jsonDetalhe'])->whereNumber('id')->name('ordens.json.show');
 Route::post('/ordens/{id}/servicos', [OrdemServicoController::class, 'adicionarServico'])->whereNumber('id')->name('ordens.servicos.store');
 Route::post('/ordens/{id}/concluir', [OrdemServicoController::class, 'concluir'])->whereNumber('id')->name('ordens.concluir');
-Route::get('/sobre', [OrdemServicoController::class, 'sobre'])->name('sobre');
+Route::view('/sobre', 'sobre', [
+    'sistema' => 'Oficina Mecânica',
+    'versao' => '2.0',
+])->name('sobre');
+
+Route::permanentRedirect('/catalogo', '/ordens');
 
 Route::fallback(function () {
     return response()->view('errors.404', [], 404);
