@@ -16,15 +16,10 @@ Route::view('/manutencao', 'manutencao', [], 503);
 
 Route::redirect('/inicio', '/', 302);
 
-Route::get('/simular/{quantidade}', function (string $quantidade) {
-    $servico = new TrocaOleo('Óleo 5W30 Sintético', 45.0);
-    $valor = $servico->calcularValor((float) $quantidade);
-
-    return response(
-        "Simulação ({$servico->paraArray()['nome']}): R$ " . number_format($valor, 2, ',', '.'),
-        200
-    )->header('Content-Type', 'text/plain; charset=UTF-8');
-})->where('quantidade', '[0-9]+(\.[0-9]+)?')->name('simular');
+Route::get('/ordens/{indice}/simular/{quantidade?}', [OrdemServicoController::class, 'simular'])
+    ->whereNumber('indice')
+    ->where('quantidade', '[0-9]+(\.[0-9]+)?')
+    ->name('ordens.simular');
 
 Route::get('/', [OrdemServicoController::class, 'inicio'])->name('inicio');
 Route::get('/ordens', [OrdemServicoController::class, 'index'])->name('ordens.index');

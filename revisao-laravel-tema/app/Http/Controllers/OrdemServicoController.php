@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Oficina\Funilaria;
+use App\Domain\Oficina\Revisao;
+use App\Domain\Oficina\TrocaOleo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -138,6 +141,23 @@ class OrdemServicoController extends Controller
             ->with('sucesso', 'Ordem de serviço concluída com sucesso.');
     }
 
+    public function simular(Request $request, int $indice, float $quantidade = 1)
+    {
+        $servico = $this->itens()[$indice] ?? abort(404);
+        $total = $servico->calcularValor($quantidade);
+
+        if ($request->query('formato') === 'json') {
+            return response()->json([
+                'servico' => $servico->getNome(),
+                'tipo' => $servico->tipo(),
+                'quantidade' => $quantidade,
+                'total' => $total,
+            ]);
+        }
+
+        return view('ordens.simular', compact('servico', 'indice', 'quantidade', 'total'));
+    }
+
     public function sobre(): View
     {
         return view('sobre');
@@ -268,4 +288,14 @@ class OrdemServicoController extends Controller
 
         return null;
     }
+
+    private function itens(): array
+    {
+        return [
+            new Revisao('Revisão Preventiva 10.000 km', 280.0),
+            new TrocaOleo('Óleo 5W30 Sintético', 45.0),
+            new Funilaria('Reparo de Para-lama', 320.0),
+        ];
+    }
 }
+

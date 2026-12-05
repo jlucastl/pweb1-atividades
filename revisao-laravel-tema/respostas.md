@@ -146,3 +146,29 @@ http://127.0.0.1:8000/eco. Se o any aceita todos os verbos, por que o PUT não c
 c) Por que o DELETE no /contato deu um código e o POST pelo curl deu outro?
 
    No DELETE /contato, o roteador reconheceu o endereço /contato, mas viu que DELETE não está permitido no Route::match(['get', 'post'], ...), barrando já na fase de roteamento com 405 Method Not Allowed. Já no POST /contato, o verbo POST é aceito pela rota, então a requisição avançou para os middlewares web e foi bloqueada pela falta do token @csrf com 419 Page Expired.
+
+# Atividade 5 - 
+
+a) O resultado de /produtos/0/simular, /produtos/0/simular/2.5, /produtos/0/simular/2.5?formato=json e /produtos/99/simular/2.
+
+/produtos/0/simular
+   OK.
+
+/produtos/0/simular/2.5
+   InvalidArgumentException
+
+/ordens/0/simular/2.5?formato=json
+   InvalidArgumentException
+
+/ordens/99/simular/2
+   Erro 404
+
+b) Explique como cada pedaço da URL chegou a cada parâmetro do método. O Request é o primeiro parâmetro e não está na URL: de onde ele vem?
+
+   Na URL /ordens/0/simular/2.5?formato=json, o segmento 0 corresponde ao parâmetro {indice} e chega convertido ao int $indice; o segmento 2.5 corresponde ao parâmetro opcional {quantidade?} e chega ao float $quantidade (assumindo 1 quando omitido); e ?formato=json é a query string, lida dentro do método via $request->query('formato'). Já o parâmetro Request $request não vem da URL: o Service Container do Laravel lê o type-hint Request e faz injeção de dependência automática, entregando o objeto que representa toda a requisição HTTP atual.
+
+c) Tire o = 1 do método e acesse /produtos/0/simular. Copie o erro, explique e devolva / valor padrão.
+
+   ArgumentCountError: Too few arguments to function App\Http\Controllers\OrdemServicoController::simular(), 2 passed ... and exactly 3 expected.
+   
+   Como a rota marca {quantidade?} como opcional, o Laravel aceita a URL /ordens/0/simular e chama o método passando apenas $request e $indice. Sem o valor padrão = 1 no PHP, o terceiro parâmetro torna-se obrigatório e dispara ArgumentCountError.

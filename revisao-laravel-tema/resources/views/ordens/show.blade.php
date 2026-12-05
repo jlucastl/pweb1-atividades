@@ -32,7 +32,7 @@
         </div>
 
         <div class="lista-ordens">
-            @foreach ($ordem['servicos'] as $servico)
+            @foreach ($ordem['servicos'] as $indice => $servico)
                 <div class="item-ordem">
                     <span>
                         <strong>{{ $servico['nome'] }}</strong>
@@ -49,6 +49,13 @@
                 </div>
             @endforeach
         </div>
+
+        <h3>Simular valores</h3>
+        <ul>
+            <li><a href="{{ route('ordens.simular', ['indice' => 0, 'quantidade' => 1]) }}">Revisão — quantidade 1</a></li>
+            <li><a href="{{ route('ordens.simular', ['indice' => 1, 'quantidade' => 2.5]) }}">Troca de óleo — quantidade 2.5</a></li>
+            <li><a href="{{ route('ordens.simular', ['indice' => 2, 'quantidade' => 4]) }}">Funilaria — quantidade 4</a></li>
+        </ul>
 
         <div class="total">
             <span>Total da ordem</span>
