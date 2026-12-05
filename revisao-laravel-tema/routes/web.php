@@ -3,6 +3,7 @@
 use App\Domain\Oficina\TrocaOleo;
 use App\Http\Controllers\OrdemServicoController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 Route::get('/status', function () {
     return response()->json([
@@ -40,6 +41,25 @@ Route::view('/sobre', 'sobre', [
 ])->name('sobre');
 
 Route::permanentRedirect('/catalogo', '/ordens');
+
+Route::match(['get', 'post'], '/contato', function (Request $request) {
+    if ($request->isMethod('post')) {
+        $request->validate([
+            'mensagem' => 'required|min:10',
+        ]);
+
+        return back()->with('sucesso', 'Mensagem recebida com sucesso pela oficina!');
+    }
+
+    return view('contato');
+})->name('contato');
+
+Route::any('/eco', function (Request $request) {
+    return [
+        'verbo' => $request->method(),
+        'dados' => $request->all(),
+    ];
+});
 
 Route::fallback(function () {
     return response()->view('errors.404', [], 404);

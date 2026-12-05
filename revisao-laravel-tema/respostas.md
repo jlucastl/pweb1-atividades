@@ -4,6 +4,18 @@ Nome: _João Lucas Teixeira Leite_
 Tema: _Oficina Mecânica_
 
 # Atividade 1 -
+a) Por que não copiar o vendor e o .env? O que fazem o composer install e o key:generate?
+   A pasta vendor não deve ser copiada nem versionada porque contém todas as bibliotecas de terceiros (é muito pesada e pode ser reconstruída com exatidão a partir do composer.json e composer.lock). Já o .env guarda segredos e configurações locais de ambiente (como a chave da aplicação e conexões de banco), por isso não vai para o Git e cada instalação cria o seu a partir do .env.example. O comando composer install lê o composer.lock e baixa todas as dependências na pasta vendor, gerando o autoload PSR-4; já o php artisan key:generate cria uma chave aleatória em APP_KEY no .env, usada pelo Laravel para criptografar sessões, cookies e dados sensíveis.
+
+b) Pelo rotas-antes.txt: quantas rotas o projeto tem? Quais são atendidas por closure e quais por controller?
+
+   Existem 15 rotas
+
+c) Se você precisou terminar algo do sábado, diga o quê.
+
+   Não.
+
+# Atividade 2 -
 
 a) As quatro saídas.
 ❯ php artisan route:list --except-vendor --method=POST
@@ -77,7 +89,7 @@ c) No -v, aparece o grupo de middleware web. Três recursos usados no sábado (e
 
    Compartilhamento de erros de validação (@error e old()): mantém os erros do validate() e os dados antigos preenchidos após o redirecionamento back()->withInput().
 
-# Atividade 2 -
+# Atividade 3 -
 
 a) curl.exe -I de /catalogo e de /inicio (o 302 do sábado): primeira linha e Location. Qual a diferença entre os dois códigos? Por que /catalogo merece um 301?
 
@@ -116,3 +128,21 @@ b) curl.exe -i de /manutencao: primeira linha e Content-Type. O que mudou em rel
 
 c) Quando usar Route::view e quando é preciso um controller?
    Usa-se Route::view quando a página apenas exibe uma view estática (no máximo recebendo dados fixos e um código de status), sem precisar de lógica de negócio. Usa-se um controller quando é preciso processar regras, instanciar classes do domínio, ler/gravar na sessão ou banco de dados, validar formulários ou decidir dinamicamente qual resposta devolver.
+
+# Atividade 4 - 
+
+a) No navegador: o envio vazio e um envio certo no /contato. Pelo terminal: curl.exe -i -X DELETE e curl.exe -i -X POST no /contato (primeira linha de cada).
+
+   "message": "The DELETE method is not supported for route contato. Supported methods: GET, HEAD, POST.",
+      "exception": "Symfony\\Component\\HttpKernel\\Exception\\MethodNotAllowedHttpException",
+      "file": "/home/joao/Documentos/pweb1-atividades/revisao-laravel-tema/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php",
+      "line": 130,
+
+b) curl.exe -i "http://127.0.0.1:8000/eco?x=1" e curl.exe -i -X PUT
+http://127.0.0.1:8000/eco. Se o any aceita todos os verbos, por que o PUT não chegou à closure?
+
+   Mesmo o Route::any aceitando o verbo PUT no roteamento, a rota está em routes/web.php e passa pelo grupo de middlewares web. O middleware de verificação CSRF intercepta qualquer verbo que altera estado (POST, PUT, PATCH, DELETE) antes da closure ser executada; como o curl não enviou token CSRF válido, a requisição foi barrada com 419.
+
+c) Por que o DELETE no /contato deu um código e o POST pelo curl deu outro?
+
+   No DELETE /contato, o roteador reconheceu o endereço /contato, mas viu que DELETE não está permitido no Route::match(['get', 'post'], ...), barrando já na fase de roteamento com 405 Method Not Allowed. Já no POST /contato, o verbo POST é aceito pela rota, então a requisição avançou para os middlewares web e foi bloqueada pela falta do token @csrf com 419 Page Expired.
