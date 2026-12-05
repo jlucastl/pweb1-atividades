@@ -225,3 +225,31 @@ b) Cadastre dois itens, abra o painel, limpe e abra a lista de novo. O que acont
 c) Tire o ponto de name('admin.') e rode o route:list de novo. O que mudou? O que quebrou no menu? Devolva o ponto.
 
    Ao remover o ponto de name('admin.'), o Laravel concatenou o prefixo direto no nome das rotas, criando adminpainel, adminlimpar e adminajuda. No navegador, o menu quebrou com Route [admin.painel] not defined, porque o route('admin.painel') exige o ponto separador.
+
+# Atividade 8 - 
+
+a) php artisan route:list --name=produtos. Sem o ->parameters, qual seria o nome do parâmetro? Teste e diga.
+
+  GET|HEAD   ordens ........................................................................................................................ ordens.index › OrdemServicoController@index
+  POST       ordens ........................................................................................................................ ordens.store › OrdemServicoController@store
+  GET|HEAD   ordens/json ................................................................................................................ ordens.json › OrdemServicoController@jsonLista
+  GET|HEAD   ordens/nova ................................................................................................................. ordens.create › OrdemServicoController@create
+  GET|HEAD   ordens/{id} ..................................................................................................................... ordens.show › OrdemServicoController@show
+  POST       ordens/{id}/concluir .................................................................................................... ordens.concluir › OrdemServicoController@concluir
+  GET|HEAD   ordens/{id}/json .................................................................................................... ordens.json.show › OrdemServicoController@jsonDetalhe
+  POST       ordens/{id}/servicos ...................................................................................... ordens.servicos.store › OrdemServicoController@adicionarServico
+  GET|HEAD   ordens/{indice}/simular/{quantidade?} ..................................................................................... ordens.simular › OrdemServicoController@simular
+
+  o Laravel singulariza o nome do resource seguindo regras do inglês, gerando o parâmetro {orden} (ou {servico}, se o resource for servicos), o que não coincidiria com o parâmetro $indice nem com o Route::pattern('indice', ...)
+
+b) O link Cadastrar do menu continuou funcionando, mesmo com o endereço novo. Por quê? E o curl.exe -I de /produtos/novo?
+
+   O link "Cadastrar" do menu continuou funcionando sem nenhuma alteração porque aponta para route('ordens.create') (pelo nome da rota), e o Route::resource manteve esse mesmo nome, atualizando automaticamente a URL gerada para
+
+c) O que apareceu em /produtos/abc antes e depois do Route::pattern? Por que o problema apareceu agora, e não no sábado?
+
+   Antes do Route::pattern, acessar /ordens/abc gerou um erro 500 (TypeError), porque o Route::resource cria GET ordens/{indice} sem restrição de número, então "abc" casou com a rota show e falhou ao tentar converter para int $indice. No sábado o erro não acontecia porque a rota declarada manualmente tinha ->whereNumber('indice'). Depois do Route::pattern('indice', '[0-9]+'), qualquer parâmetro {indice} passou a exigir apenas dígitos, fazendo /ordens/abc não casar com show e cair no Route::fallback com 404.
+
+d) Antes do Route::pattern, por que o redirecionamento de /produtos/novo precisava car acima do resource? E depois do Route::pattern, ainda precisa? Teste mudando a linha de lugar.
+
+   Antes do Route::pattern, o redirecionamento de /ordens/nova precisava ficar acima do resource porque, caso ficasse abaixo, a rota GET ordens/{indice} capturaria "nova" como se fosse um {indice} (causando TypeError). Depois do Route::pattern, ele não precisa mais ficar acima: ao mover a linha para baixo do resource, /ordens/nova continuou redirecionando com 301 porque "nova" não é numérico e é ignorado pela rota ordens/{indice}.

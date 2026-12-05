@@ -45,19 +45,19 @@ Route::controller(OrdemServicoController::class)
         Route::get('/json', 'jsonLista')->name('json');
         Route::get('/nova', 'create')->name('create');
         Route::post('/', 'store')->name('store');
-        Route::get('/{indice}', 'show')->whereNumber('indice')->name('show');
+        Route::get('/{id}', 'show')->whereNumber('id')->name('show');
         Route::get('/{indice}/simular/{quantidade?}', 'simular')
             ->whereNumber('indice')
             ->where('quantidade', '[0-9]+(\.[0-9]+)?')
             ->name('simular');
-        Route::post('/{indice}/servicos', 'adicionarServico')
-            ->whereNumber('indice')
+        Route::post('/{id}/servicos', 'adicionarServico')
+            ->whereNumber('id')
             ->name('servicos.store');
-        Route::post('/{indice}/concluir', 'concluir')
-            ->whereNumber('indice')
+        Route::post('/{id}/concluir', 'concluir')
+            ->whereNumber('id')
             ->name('concluir');
-        Route::get('/{indice}/json', 'jsonDetalhe')
-            ->whereNumber('indice')
+        Route::get('/{id}/json', 'jsonDetalhe')
+            ->whereNumber('id')
             ->name('json.show');
     });
 
