@@ -6,15 +6,31 @@ class AdminController extends Controller
 {
     public function painel()
     {
-        $cadastrados = session('ordens', []);
-        $porTipo = array_count_values(array_column($cadastrados, 'tipo'));
+        $arquivo = storage_path('app/ordens.json');
+        $conteudo = file_exists($arquivo) ? file_get_contents($arquivo) : '[]';
+        $ordens = json_decode($conteudo ?: '[]', true);
+        $ordens = is_array($ordens) ? $ordens : [];
 
-        return view('admin.painel', compact('cadastrados', 'porTipo'));
+        $tipos = [];
+        foreach ($ordens as $ordem) {
+            foreach ($ordem['servicos'] ?? [] as $servico) {
+                $tipo = $servico['tipo'] ?? 'outros';
+                $tipos[$tipo] = ($tipos[$tipo] ?? 0) + 1;
+            }
+        }
+
+        return view('admin.painel', [
+            'cadastrados' => $ordens,
+            'porTipo' => $tipos,
+        ]);
     }
 
     public function limpar()
     {
-        session()->forget('ordens');
+        $arquivo = storage_path('app/ordens.json');
+        file_put_contents($arquivo, '[]');
+
+        session()->forget(['ordens', 'servicos']);
 
         return redirect()
             ->route('admin.painel')
